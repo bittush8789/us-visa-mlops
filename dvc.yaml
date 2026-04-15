@@ -1,0 +1,13 @@
+stages:
+  train_pipeline:
+    cmd: python train.py
+    deps:
+      - train.py
+
+      - us_visa/pipline/training_pipeline.py
+      - us_visa/components/
+    outs:
+      - artifact/latest/model_trainer/trained_model/model.pkl
+      - artifact/latest/data_ingestion/ingested/train.csv
+      - artifact/latest/data_transformation/transformed_object/preprocessing.pkl
+
